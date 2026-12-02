@@ -6,9 +6,7 @@ mod flag_parsing_tests {
 
     // Helper function to run the drako binary with specific arguments
     fn run_drako(args: &[&str]) -> (bool, String, String) {
-        let output = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let output = Command::new(env!("CARGO_BIN_EXE_drako"))
             .args(args)
             .output()
             .expect("Failed to execute drako");
@@ -227,4 +225,3 @@ mod flag_parsing_tests {
         assert!(stderr.contains("Usage:"), "Should show usage information");
     }
 }
-

@@ -12,9 +12,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("test_dir");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .status()
             .unwrap();
@@ -30,9 +28,7 @@ mod tests {
         let dir1 = temp_dir.path().join("dir1");
         let dir2 = temp_dir.path().join("dir2");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(dir1.to_str().unwrap())
             .arg(dir2.to_str().unwrap())
             .status()
@@ -48,9 +44,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let nested_dir = temp_dir.path().join("parent/child/grandchild");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(nested_dir.to_str().unwrap())
             .status()
             .unwrap();
@@ -64,9 +58,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("git_test");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("--git")
             .status()
@@ -81,9 +73,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("readme_test");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("--readme")
             .status()
@@ -100,9 +90,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("license_test");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("--license")
             .status()
@@ -119,9 +107,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("docker_test");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("--docker")
             .status()
@@ -138,9 +124,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("invalid_flag_test");
 
-        let output = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let output = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("--invalid-flag")
             .output()
@@ -152,7 +136,7 @@ mod tests {
 
     #[test]
     fn test_no_arguments() {
-        let output = Command::new("cargo").arg("run").output().unwrap();
+        let output = Command::new(env!("CARGO_BIN_EXE_drako")).output().unwrap();
 
         assert!(!output.status.success());
         assert!(String::from_utf8_lossy(&output.stderr).contains("Usage:"));
@@ -163,9 +147,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("multi_flag_test");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("--readme")
             .arg("--license")
@@ -184,9 +166,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("test dir with spaces");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .status()
             .unwrap();
@@ -200,9 +180,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("test-dir_with_special_chars");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .status()
             .unwrap();
@@ -217,9 +195,7 @@ mod tests {
         let test_dir = temp_dir.path().join("existing_dir");
         fs::create_dir(&test_dir).unwrap();
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .status()
             .unwrap();
@@ -233,9 +209,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("perm_test");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("-700")
             .status()
@@ -256,9 +230,7 @@ mod tests {
         let dir1 = temp_dir.path().join("dir1");
         let dir2 = temp_dir.path().join("dir2");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(dir1.to_str().unwrap())
             .arg(dir2.to_str().unwrap())
             .arg("-755")
@@ -281,19 +253,15 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("invalid_perm_test");
 
-        let output = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let output = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("-9999") // Invalid octal value
             .output()
             .unwrap();
 
         // Directory should still be created even with invalid permissions
-        assert!(
-            test_dir.exists()
-                || String::from_utf8_lossy(&output.stderr).contains("Invalid permission format")
-        );
+        assert!(test_dir.exists());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("Invalid permission format"));
     }
 
     #[test]
@@ -302,9 +270,7 @@ mod tests {
         let test_dir = temp_dir.path().join("perm_with_flags_test");
 
         // Use 755 permissions instead of 600 to allow writing to the directory
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("-755")
             .arg("--readme")
@@ -329,9 +295,7 @@ mod tests {
         let test_dir = temp_dir.path().join("edge_perm_test");
 
         // Test with 000 permissions (no access)
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("-000")
             .status()
@@ -349,9 +313,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let nested_dir = temp_dir.path().join("parent/child/grandchild");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(nested_dir.to_str().unwrap())
             .arg("-750")
             .status()
@@ -375,19 +337,15 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("non_octal_test");
 
-        let output = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let output = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("-89a") // Not a valid octal number
             .output()
             .unwrap();
 
         // Directory should still be created
-        assert!(
-            test_dir.exists()
-                || String::from_utf8_lossy(&output.stderr).contains("Invalid permission format")
-        );
+        assert!(test_dir.exists());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("Unknown flag"));
     }
 
     #[test]
@@ -395,9 +353,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let test_dir = temp_dir.path().join("special_chars_dir");
 
-        let status = Command::new("cargo")
-            .arg("run")
-            .arg("--")
+        let status = Command::new(env!("CARGO_BIN_EXE_drako"))
             .arg(test_dir.to_str().unwrap())
             .arg("-777")
             .status()
