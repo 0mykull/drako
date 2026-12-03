@@ -293,26 +293,19 @@ drako can be integrated with various tools and workflows:
 
 ## Roadmap
 
-### Done
-
-- [x] Rename project from "makedir" to "drako"
-- [x] Split the code into modules (`cli`, `app`, `ops`, `templates`, `messages`, `shell`) and standardize formatting
-- [x] Comprehensive `--help`, shell completions (`--completions`) and man page (`--man`)
-- [x] `--cd` via shell integration (`--init-shell`), covering the `mkdir -p "$1" && cd "$1"` pattern
-- [x] `--dry-run`, `NO_COLOR` support, and no-overwrite protection for generated files
-- [x] Project scaffolds: Git, Cargo, Go, npm, Yarn, pnpm, Bun, Deno, Python, TypeScript
-- [x] Docker, README and license templates (MIT, Apache-2.0, GPL-3.0, BSD-3-Clause)
-
-### Next (top priorities)
+### Top priorities
 
 - [ ] **Become a true `mkdir` replacement:** add `-m MODE` and `-p/--parents` so `alias mkdir=drako` works in scripts (this means making pnpm long-only, `--pnpm`)
-- [ ] **Ship it:** publish to crates.io, run the release workflow for the first tag, then add Homebrew
+- [ ] **Ship it:** publish to crates.io (with `cargo-binstall`), run the release workflow for the first tag, and set up Homebrew, Nix flake, and AUR packaging
 - [ ] **Directory trees:** create a whole layout in one command, e.g. `drako app --tree "src,tests,docs/api"`; add `--json` output for scripting
 
 ### Distribution
 
-- [ ] Verify `install.sh` and the release workflow against a real GitHub release
-- [ ] Submit a PR to homebrew-core and keep a Homebrew formula in the repo
+- [ ] Verify `install.sh` and update the release workflow to ship `.tar.gz` archives (including shell completions and man page)
+- [ ] Publish to crates.io and add `cargo-binstall` metadata to `Cargo.toml`
+- [ ] Set up the `0mykull/homebrew-tap` formula, then submit a PR to `homebrew-core` once eligible
+- [ ] Add a `flake.nix` for Nix users (and submit to `nixpkgs` later)
+- [ ] Publish `drako` and `drako-bin` packages to the AUR
 - [ ] Automate releases with `cargo-dist`, `cargo-release` or `release-plz`
 - [ ] Update the install sections of this README once the above exist
 
@@ -330,17 +323,6 @@ drako can be integrated with various tools and workflows:
 - [ ] Process multiple directories in parallel (needs per-directory output buffering)
 - [ ] Replace the `curl | bash` pattern in the Dockerfile template
 - [ ] Password protection for directories (under consideration)
-
-## Contributing
-
-Contributions are welcome! To contribute:
-
-1. **Fork the repo.**
-2. **Make your changes.**
-3. **Test thoroughly.**
-4. **Submit a Pull Request (PR).**
-
-Feel free to open an issue for discussions or ideas.
 
 ## License
 
